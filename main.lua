@@ -140,6 +140,14 @@ function love.update(dt)
         local hitPipe2U = checkCollision(dX,dY, dW, dH,pipeX2, pipeUY2, pW, pUH)
         local hitPipe2D = checkCollision(dX,dY,dW,dH, pipeX2, pipeDY2, pW, pDH)
 
+        if hitPipe1U or hitPipe1D or hitPipe2D or hitPipe2U then
+            hit = true
+        end
+
+    end
+
+    if hit then
+        pipeScale = 40
     end
 
 end
