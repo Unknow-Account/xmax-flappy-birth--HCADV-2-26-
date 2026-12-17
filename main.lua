@@ -11,6 +11,9 @@ function love.load()
     lr = love.graphics.newImage('assets/LR.png')
     rl = love.graphics.newImage('assets/rl.png')
 
+    bgXS = (love.graphics.getHeight()/bg:getHeight())
+    bgYS = (love.graphics.getWidth()/bg:getWidth())
+
     duckScale = 6
     duckW, duckH = 20,21
     duckHE = (duckH*duckScale)
@@ -120,15 +123,43 @@ function love.update(dt)
         pipe1Trip = 0
     end
 
+    -- colliston 
+
+    if 1 == 1 then
+        local dX = duckDX - (duckWE/2)
+        local dY = duckDY - (duckHE / 2)
+        local dW = duckWE
+        local dH = duckHE
+
+        local pW = pipeU:getWidth() * pipeScale
+        local pUH = pipeU:getHeight() * pipeScale
+        local pDH = pipeD:getHeight()*pipeScale
+
+        local hitPipe1U = checkCollision(dX, dY, dW, dH, pipeX, pipeUY, pW, pUH)
+        local hitPipe1D = checkCollision(dX, dY, dW, dH, pipeX, pipeDY, pW, pDH)
+        local hitPipe2U = checkCollision(dX,dY, dW, dH,pipeX2, pipeUY2, pW, pUH)
+        local hitPipe2D = checkCollision(dX,dY,dW,dH, pipeX2, pipeDY2, pW, pDH)
+
+    end
+
 end
 
 
 
 function love.draw()
     love.graphics.setBackgroundColor(1,.5,1,0)
+    love.graphics.draw(bg,0,0,0,bgYS,bgXS)
     love.graphics.draw(duck,duckImage[math.floor(duckFrame)],duckDX,duckDY,duckTilit,duckScale,duckScale, duckOX, duckOY)
     love.graphics.draw(pipeU,pipeX,pipeUY,0,pipeScale,pipeScale)
     love.graphics.draw(pipeD,pipeX,pipeDY,0,pipeScale,pipeScale)
     love.graphics.draw(pipeU,pipeX2,pipeUY2,0,pipeScale,pipeScale)
     love.graphics.draw(pipeD,pipeX2,pipeDY2,0,pipeScale,pipeScale)
+end
+
+
+function checkCollision(x1, y1, w1, h1, x2, y2, w2, h2)
+    return x1 < x2 + w2 and
+        x2 < x1 + w1 and
+        y1 < y2 + h2 and
+        y2 < y1 + h1
 end
