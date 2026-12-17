@@ -9,7 +9,7 @@ function love.load()
 
     bg = love.graphics.newImage('assets/bg.png')
     lr = love.graphics.newImage('assets/LR.png')
-    rl = love.graphics.newImage('assets/rl.png')
+    rl = love.graphics.newImage('assets/RL.png')
 
     snow = {}
     snow[1] = rl
