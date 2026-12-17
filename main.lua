@@ -11,6 +11,10 @@ function love.load()
     lr = love.graphics.newImage('assets/LR.png')
     rl = love.graphics.newImage('assets/rl.png')
 
+    snow = {}
+    snow[1] = rl
+    snow[2] = lr
+
     bgXS = (love.graphics.getHeight()/bg:getHeight())
     bgYS = (love.graphics.getWidth()/bg:getWidth())
 
@@ -36,7 +40,7 @@ function love.load()
     
     pipeScale = 5
 
-    pipeUYA = 20
+    pipeUYA = 100
     pipeDYA = 20
 
     pipeUY = (love.graphics.getHeight()-(pipeU:getHeight()*pipeScale))+pipeUYA
@@ -44,17 +48,22 @@ function love.load()
     pipeUY2 = pipeUY
     pipeDY2 = pipeDY
 
-    pipeX = 350
-    pipeX2 = 900
+    pipeX = 500
+    pipeX2 = 1100
 -- What am I dping how to get image height lmao fix all of this 
     groundLevelA = (love.graphics.getHeight()-(duckHE/2))
 
+    score = 0
     
+    textT = {}
+    snow2 = 1
+    tick = 0 
 end
 
 
 
 function love.update(dt)
+    if not(kill) then
     -- key controls
     if love.keyboard.isDown("space") then
         duckFlapActive = 1
@@ -63,6 +72,24 @@ function love.update(dt)
         duckFrame = 2
     end
     --end
+
+    
+
+    tick = tick+(1*(dt*10)) 
+    print(tick)
+
+    if math.floor(tick) >= 2 then
+        tick =0
+        snow2 = snow2 +1
+        if snow2 >= 3 then
+            snow2 = 1
+        end
+    end
+
+    -- score
+    score = score+1*dt*5
+    textT[1] = "Score: ".. math.floor(score)
+    
 
     -- anamation of flying 
     if duckFrame <=3 and duckFlapActive == 1 then
@@ -145,11 +172,13 @@ function love.update(dt)
         end
 
     end
+else
+    textT[1] = "Score: ".. math.floor(score) .. "DEAD!"
+end
 
     if hit then
-        pipeScale = 40
+        kill = 1
     end
-
 end
 
 
@@ -162,6 +191,8 @@ function love.draw()
     love.graphics.draw(pipeD,pipeX,pipeDY,0,pipeScale,pipeScale)
     love.graphics.draw(pipeU,pipeX2,pipeUY2,0,pipeScale,pipeScale)
     love.graphics.draw(pipeD,pipeX2,pipeDY2,0,pipeScale,pipeScale)
+    love.graphics.draw(snow[snow2],0,0,0,bgYS,bgXS)
+    love.graphics.print(textT[1],00,500,0,6,6)
 end
 
 
